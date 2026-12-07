@@ -1,1 +1,124 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'"><title>JJFOOX CLIENT</title><link rel="stylesheet" href="style.css"></head><body><aside><h2>JJFOOX<br>CLIENT</h2><button id="home">Inicio</button><button id="settings">Ajustes</button><button id="folder">Carpeta del juego</button><small>ALPHA 0.3.0</small></aside><main><header><span>JAVA EDITION</span><button id="login">Iniciar sesión Microsoft</button></header><section class="hero"><img src="assets/dodo.png" alt="Dodo"><h1>¡A jugar, Dodo!</h1><p>Tu próxima aventura comienza aquí.</p></section><section class="panel"><label>Minecraft <strong>1.21.11 · Fabric</strong></label><label>Memoria RAM <select id="ram"><option>2</option><option selected>4</option><option>6</option><option>8</option><option>12</option><option>16</option></select> GB</label><button id="play">▶ JUGAR</button><p id="status" role="status">Inicia sesión para comenzar. Java 21 se instala automáticamente.</p></section></main><script src="ui.js"></script></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JJFOOX CLIENT</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-card">
+        <div class="brand-icon">🦤</div>
+        <div>
+          <div class="brand-title">JJFOOX</div>
+          <div class="brand-subtitle">CLIENT</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Principal">
+        <button class="nav-btn active" id="home"><span>▶</span><span>Inicio</span></button>
+        <button class="nav-btn" id="settings"><span>⚙</span><span>Ajustes</span></button>
+        <button class="nav-btn" id="folder"><span>📁</span><span>Carpeta del juego</span></button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="pill mini-pill">Java Edition</div>
+        <small>ALPHA 0.4.0</small>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">Cliente independiente de Minecraft</div>
+          <h1>Bienvenido a <span>JJFOOX CLIENT</span></h1>
+        </div>
+        <button id="login" class="account-btn">Iniciar sesión Microsoft</button>
+      </header>
+
+      <section class="hero-card">
+        <div class="hero-copy">
+          <div class="pill">1.21.11 · Fabric</div>
+          <h2>Una interfaz más bonita, rápida y hecha a tu estilo.</h2>
+          <p>
+            Tu skin se mostrará aquí cuando inicies sesión. El launcher mantiene Java 21 automático y arranca Minecraft desde su propia carpeta.
+          </p>
+          <div class="feature-row">
+            <div class="feature-chip">⚡ Inicio independiente</div>
+            <div class="feature-chip">☕ Java 21 automático</div>
+            <div class="feature-chip">🦤 Dodo UI</div>
+          </div>
+        </div>
+
+        <div class="showcase">
+          <div class="mascot-glow"></div>
+          <img class="dodo-art" src="assets/dodo.png" alt="Dodo oficial">
+          <div class="skin-stage">
+            <div class="skin-stage-title">Tu perfil</div>
+            <img id="skinRender" class="skin-render" src="https://mc-heads.net/body/Steve/right" alt="Skin del jugador">
+            <div class="player-name" id="playerName">Invitado</div>
+            <div class="player-sub">La skin se actualiza al iniciar sesión.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="launch-panel card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Jugar</div>
+              <div class="card-subtitle">Cliente independiente listo para iniciar</div>
+            </div>
+            <div class="version-pill">1.21.11 · Fabric</div>
+          </div>
+
+          <label class="ram-row">
+            <span class="label-stack">
+              <strong>Memoria RAM</strong>
+              <small>Selecciona cuánta RAM dedicar al juego</small>
+            </span>
+            <span class="ram-input-wrap">
+              <select id="ram">
+                <option>2</option>
+                <option selected>4</option>
+                <option>6</option>
+                <option>8</option>
+                <option>12</option>
+                <option>16</option>
+              </select>
+              <span>GB</span>
+            </span>
+          </label>
+
+          <button id="play" class="play-btn">▶ JUGAR</button>
+          <p id="status" class="status-line" role="status">Inicia sesión para comenzar. Java 21 se instala automáticamente.</p>
+        </article>
+
+        <article class="info-panel card">
+          <div class="card-title">Estado del launcher</div>
+          <div class="stats-list">
+            <div class="stat-item"><span>Sesión</span><strong id="sessionState">No iniciada</strong></div>
+            <div class="stat-item"><span>Java</span><strong>Automático</strong></div>
+            <div class="stat-item"><span>Directorio</span><strong>.jjfooxclient</strong></div>
+          </div>
+        </article>
+
+        <article class="roadmap-panel card">
+          <div class="card-title">Próximamente</div>
+          <ul class="roadmap-list">
+            <li>Editor de HUD arrastrable</li>
+            <li>Menú de mods transparente</li>
+            <li>Más optimización para gama baja</li>
+            <li>Descargas más rápidas y paralelas</li>
+          </ul>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="ui.js"></script>
+</body>
+</html>

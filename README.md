@@ -1,5 +1,16 @@
-# JJFOOX Launcher 0.2.0 experimental
-Subir todos los archivos a un repositorio nuevo, incluyendo .github/workflows/build.yml. Actions > Build Windows launcher > Artifacts. Descomprimir el artefacto y ejecutar el instalador sin firma. Java 21 debe estar instalado y disponible en PATH. El motor usa minecraft-launcher-core y MSMC; autenticación y lanzamiento no verificados con una cuenta real. Una aplicación pública puede necesitar registro y aprobación de Microsoft/Minecraft. No se incluye Minecraft ni se usa el launcher oficial. Sin actualizaciones automáticas todavía. No se guardan tokens entre sesiones. La mascota es provisional. No publicar como versión estable hasta probar.
+# JJFOOX Launcher 0.4.0 experimental
 
-## v0.3.0
-Java 21 Temurin privado en ~/.jjfooxclient/runtime/java21. Descarga verificada, reutilización y reparación del runtime inválido. Fabric API verificada por SHA-512. No requiere Java en PATH. Compilar con Actions existente.
+Launcher independiente de JJFOOX CLIENT con interfaz visual renovada.
+
+## Novedades v0.4.0
+- Interfaz mucho más cuidada y moderna.
+- Vista destacada del usuario con render de su skin.
+- Tarjetas de estado y panel de juego más visuales.
+- Mantiene Java 21 privado dentro de `~/.jjfooxclient/runtime/java21`.
+- Sigue usando Microsoft login, `minecraft-launcher-core` y `msmc`.
+- Compilación mediante `.github/workflows/build.yml`.
+
+## Limitaciones actuales
+- La skin se obtiene desde un servicio web externo (`mc-heads.net`), así que necesita internet para mostrarla.
+- Todavía no incluye editor de HUD ni el rediseño del menú de mods dentro de Minecraft; esta actualización mejora solo el launcher.
+- No he probado aquí la compilación final en Windows ni el inicio real del juego tras el cambio visual, por lo que debes verificarlo en GitHub Actions y en tu PC.
