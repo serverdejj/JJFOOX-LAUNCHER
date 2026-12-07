@@ -1,0 +1,9 @@
+const fs=require('node:fs/promises'),path=require('node:path');
+const {verifiedDownload}=require('./runtime');
+const version='1.21.11';
+async function api(p){const r=await fetch('https://api.modrinth.com/v2/'+p,{headers:{'User-Agent':'JJFOOX-Launcher/0.5.0'},signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error('Modrinth HTTP '+r.status);return r.json()}
+const dirs={shader:'shaderpacks',resourcepack:'resourcepacks',mod:'mods'};
+async function search(type,q){if(!Object.hasOwn(dirs,type))throw Error('Tipo inválido');const facets=[['project_type:'+type],['versions:'+version]];if(type==='mod')facets.push(['categories:fabric']);return (await api('search?'+new URLSearchParams({query:String(q).slice(0,120),facets:JSON.stringify(facets),limit:'24'}))).hits.map(({project_id,title,description,author,icon_url,downloads})=>({project_id,title,description,author,icon_url,downloads}));}
+async function install(root,type,id,status){if(!['shader','resourcepack'].includes(type)||!/^[a-zA-Z0-9]{8}$/.test(id))throw Error('Tipo o proyecto inválido');const p=await api('project/'+id);if(p.project_type!==type)throw Error('Tipo incompatible');const list=await api('project/'+id+'/version?'+new URLSearchParams({game_versions:JSON.stringify([version])}));const v=list.find(v=>v.version_type==='release')||list[0];if(!v)throw Error('Sin versión compatible');const f=v.files.find(f=>f.primary)||v.files[0];if(!f||!f.filename.endsWith('.zip')||path.basename(f.filename)!==f.filename)throw Error('Archivo inválido');await verifiedDownload(f.url,path.join(root,dirs[type],id+'-'+f.filename),f.hashes.sha512,status,p.title);return p.title;}
+async function installed(root,type){if(!Object.hasOwn(dirs,type))throw Error('Tipo inválido');return (await fs.readdir(path.join(root,dirs[type])).catch(e=>{if(e.code==='ENOENT')return [];throw e})).filter(f=>/\.(zip|jar)$/i.test(f));}
+module.exports={search,install,installed};
