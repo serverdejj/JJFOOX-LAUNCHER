@@ -6,7 +6,7 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win nsis --x64 --publish never"
+    "dist": "node -e \"require('fs').accessSync('assets/JJFOOX-Client-0.4.0.jar')\" && electron-builder --win nsis --x64 --publish never"
   },
   "dependencies": {
     "minecraft-launcher-core": "3.18.2",
@@ -35,7 +35,8 @@
       "ui.js",
       "style.css",
       "assets/**/*",
-      "runtime.js"
+      "runtime.js",
+      "performance.js"
     ]
   }
 }

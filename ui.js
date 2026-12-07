@@ -7,7 +7,7 @@ const setPlayer = (name) => {
   $('login').textContent = playerName === 'Invitado' ? 'Iniciar sesión Microsoft' : playerName;
   const body = $('skinRender');
   body.src = `https://mc-heads.net/body/${encodeURIComponent(playerName)}/right`;
-  body.onerror = () => { body.src = 'https://mc-heads.net/body/Steve/right'; };
+  body.onerror = () => { body.onerror = null; body.src = 'https://mc-heads.net/body/Steve/right'; };
 };
 window.jj.status(status);
 setPlayer('Invitado');
