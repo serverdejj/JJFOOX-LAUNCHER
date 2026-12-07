@@ -1,0 +1,1 @@
+const {contextBridge,ipcRenderer}=require('electron');contextBridge.exposeInMainWorld('jj',{login:()=>ipcRenderer.invoke('login'),launch:r=>ipcRenderer.invoke('launch',r),folder:()=>ipcRenderer.invoke('folder'),status:f=>ipcRenderer.on('status',(_,s)=>f(s))});
